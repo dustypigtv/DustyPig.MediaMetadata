@@ -215,30 +215,7 @@ internal static partial class MetaClientExtensions
             movie.ReleaseDate = null;
     }
 
-    public static bool CompleteMetadata(this Movie movie)
-    {
-        movie.Cleanup();
-        if (movie.ImdbId == null) return false;
-        if (movie.ImdbUrl == null) return false;
-        if (movie.TmdbId == null) return false;
-        if (movie.TmdbUrl == null) return false;
-        if (movie.TvdbId == null) return false;
-        if (movie.TvdbSlug == null) return false;
-        if (movie.TvdbUrl == null) return false;
-        if (movie.Title == null) return false;
-        if (movie.Genres == null) return false;
-        if (movie.Overview == null) return false;
-        if (movie.ReleaseDate == null) return false;
-        if (movie.Year < 1901) return false;
-        if (!movie.HasRating()) return false;
-        if (movie.Cast == null) return false;
-        if (movie.Directors == null) return false;
-        if (movie.Producers == null) return false;
-        if (movie.Writers == null) return false;
-        return true;
-    }
-
-
+    
 
     public static void Cleanup(this Series series)
     {
@@ -255,25 +232,7 @@ internal static partial class MetaClientExtensions
             series.TVRating = null;
     }
 
-    public static bool CompleteMetadata(this Series series)
-    {
-        series.Cleanup();
-        if (series.ImdbId == null) return false;
-        if (series.ImdbUrl == null) return false;
-        if (series.TmdbId == null) return false;
-        if (series.TmdbUrl == null) return false;
-        if (series.TvdbId == null) return false;
-        if (series.TvdbUrl == null) return false;
-        if (series.Title == null) return false;
-        if (series.Year == null) return false;
-        if (series.TvdbSlug == null) return false;
-        if (series.Genres == null) return false;
-        if (series.Overview == null) return false;
-        if (series.TVRating == null) return false;
-        return true;
-    }
-
-
+   
     public static void Cleanup(this Episode episode)
     {
         episode.Cast = episode.Cast.ToNonEmpty();
@@ -287,28 +246,7 @@ internal static partial class MetaClientExtensions
         episode.Writers = episode.Writers.ToNonEmpty();
     }
 
-    public static bool CompleteMetadata(this Episode episode)
-    {
-        episode.Cleanup();
-        if (episode.Cast == null) return false;
-        if (episode.Directors == null) return false;
-        if (episode.FirstAired == null) return false;
-        if (episode.SeriesImdbId == null) return false;
-        if (episode.ImdbId == null) return false;
-        if (episode.ImdbUrl == null) return false;
-        if (episode.Overview == null) return false;
-        //if (episode.Producers == null) return false;
-        if (episode.Title == null) return false;
-        if (episode.SeriesTmdbId == null) return false;
-        if (episode.TmdbId == null) return false;
-        if (episode.TmdbUrl == null) return false;
-        if (episode.SeriesTvdbId == null) return false;
-        if (episode.TvdbId == null) return false;
-        if (episode.TvdbUrl == null) return false;
-        if (episode.Writers == null) return false;
-        return true;
-    }
-
+    
 
     public static bool Process(this TMDB.Models.Common.Movie data, Query query)
     {

@@ -44,4 +44,27 @@ public class Episode
     public string? ScreenshotUrl { get; set; }
 
     public override string ToString() => $"s{Season:00}e{Number:00} - {Title}";
+
+
+    public bool CompleteMetadata()
+    {
+        this.Cleanup();
+        if (Cast == null) return false;
+        if (Directors == null) return false;
+        if (FirstAired == null) return false;
+        if (SeriesImdbId == null) return false;
+        if (ImdbId == null) return false;
+        if (ImdbUrl == null) return false;
+        if (Overview == null) return false;
+        //if (Producers == null) return false;
+        if (Title == null) return false;
+        if (SeriesTmdbId == null) return false;
+        if (TmdbId == null) return false;
+        if (TmdbUrl == null) return false;
+        if (SeriesTvdbId == null) return false;
+        if (TvdbId == null) return false;
+        if (TvdbUrl == null) return false;
+        if (Writers == null) return false;
+        return true;
+    }
 }

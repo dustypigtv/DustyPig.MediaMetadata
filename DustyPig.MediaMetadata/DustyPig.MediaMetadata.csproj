@@ -35,7 +35,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="DustyPig.API" Version="3.7.1.325" />
+		<PackageReference Include="DustyPig.API" Version="3.7.1.326" />
 		<PackageReference Include="DustyPig.IMDB" Version="1.0.0.5" />
 		<PackageReference Include="DustyPig.OMDb" Version="1.0.0.5" />
 		<PackageReference Include="DustyPig.TMDB" Version="4.0.0.49" />
